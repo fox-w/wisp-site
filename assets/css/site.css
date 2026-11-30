@@ -233,20 +233,12 @@ button, input { font: inherit; color: inherit; }
 /* ---------- Section scaffolding ---------- */
 section { position: relative; }
 .sec { padding: clamp(88px, 12vw, 160px) 0; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--coral-ink); margin-bottom: 20px; }
-.eyebrow::before { content: ''; width: 3px; height: 16px; border-radius: 3px; background: var(--coral); }
 .h2 { font-size: clamp(36px, 5.6vw, 72px); line-height: 1.08; letter-spacing: -0.03em; }
 .h3 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.25; letter-spacing: -0.015em; }
 .sub { font-family: var(--serif); font-size: clamp(18px, 1.8vw, 21px); line-height: 1.65; color: var(--dim); max-width: 40ch; margin-top: 22px; }
 .center { text-align: center; }
 .center .sub { margin-left: auto; margin-right: auto; }
 
-.rv { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .rv { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease), filter 0.9s var(--ease); transition-delay: calc(var(--d, 0) * 0.1s); }
-  .js .rv.in { opacity: 1; transform: none; filter: none; }
-  .js .rv.now { transition: none; }
-}
 
 /* ---------- Scene: the wall ---------- */
 .wall { height: 360vh; }
@@ -300,7 +292,6 @@ section { position: relative; }
 .step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; }
 .step h3 { color: var(--dim); transition: color 0.7s var(--ease-io); }
 .step.on h3 { color: var(--ink); }
-.step .num { font-family: var(--serif); color: var(--coral-ink); font-size: 17px; margin-bottom: 14px; }
 .step h3 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.1; letter-spacing: -0.03em; }
 .step p { font-family: var(--serif); color: var(--dim); font-size: clamp(18px, 1.7vw, 21px); line-height: 1.65; margin-top: 18px; max-width: 34ch; }
 .step .mobile-shot { display: none; }
@@ -484,4 +475,3 @@ section { position: relative; }
 }
 .wall .still { display: none; position: relative; width: 100%; height: 150px; margin: 40px 0; }
 .wall .still .rsvp { font-size: clamp(44px, 7vw, 88px); }
-.doc .eyebrow { font-family: var(--display); color: var(--coral-ink); margin: 0 0 20px; }

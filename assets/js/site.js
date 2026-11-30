@@ -28,12 +28,6 @@
   const nav = $('#nav');
   let navOn = false;
 
-  /* ---------- Reveal on view ---------- */
-  const rvObs = new IntersectionObserver((es) => {
-    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  $$('.rv').forEach((el) => rvObs.observe(el));
-
   /* ---------- Sky: the mist changes with the section you are in ---------- */
   const layers = {};
   $$('[data-sky-layer]').forEach((l) => (layers[l.dataset.skyLayer] = l));
@@ -114,22 +108,10 @@
       if (s._p !== v) { s._p = v; v ? s.style.setProperty('--p', v) : s.style.removeProperty('--p'); }
     }
   }
-  // Reveals the viewport skipped past (fast scroll, nav jump) settle instantly
-  // instead of waiting, half-drawn, for a scroll back up.
-  let settleT = 0;
-  function settle() {
-    for (const el of $$('.rv:not(.in)')) {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < 0) { el.classList.add('now', 'in'); rvObs.unobserve(el); }
-      else if (r.top < vh) { el.classList.add('in'); rvObs.unobserve(el); }
-    }
-  }
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } clearTimeout(settleT); settleT = setTimeout(settle, 120); };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { vh = innerHeight; measureKeep(); onScroll(); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { measureKeep(); onScroll(); });
-  addEventListener('hashchange', () => setTimeout(settle, 50));
-  if (location.hash) addEventListener('load', () => setTimeout(settle, 50));
   measureKeep();
   frame();
 
